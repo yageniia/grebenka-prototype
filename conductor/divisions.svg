@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="360" height="10" viewBox="0 0 360 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="divisions">
+<mask id="mask0_0_367" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="10">
+<g id="divisions dots">
+<rect id="preferredValue" x="175" width="10" height="10" rx="3.5" fill="white"/>
+<rect id="Segment" x="1.31284e-07" y="1" width="4.00342" height="8" rx="2.00171" fill="white"/>
+<rect id="Segment_2" x="88.9991" y="1" width="4.00342" height="8" rx="2.00171" fill="white"/>
+<rect id="Segment_3" x="177.998" y="1" width="4.00342" height="8" rx="2.00171" fill="white"/>
+<rect id="Segment_4" x="266.997" y="1" width="4.00342" height="8" rx="2.00171" fill="white"/>
+<rect id="Segment_5" x="355.997" y="1" width="4.00342" height="8" rx="2.00171" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_367)">
+<rect id="mask line" x="360" y="6.99829" width="3.00342" height="360" transform="rotate(90 360 6.99829)" fill="#8A8784" fill-opacity="0.4"/>
+<path id="Subtract" d="M2 2.99998C0.895431 2.99998 0 3.89541 0 4.99998V2.99998H2Z" fill="#8A8784" fill-opacity="0.4"/>
+<path id="Subtract_2" d="M0 4.99998C4.82823e-08 6.10455 0.895431 6.99998 2 6.99998L8.74243e-08 6.99998L0 4.99998Z" fill="#8A8784" fill-opacity="0.4"/>
+<path id="Subtract_3" d="M358 2.99998C359.105 2.99998 360 3.89541 360 4.99998V2.99998H358Z" fill="#8A8784" fill-opacity="0.4"/>
+<path id="Subtract_4" d="M360 4.99998C360 6.10455 359.105 6.99998 358 6.99998L360 6.99998L360 4.99998Z" fill="#8A8784" fill-opacity="0.4"/>
+<rect id="mask line_2" x="360" y="-0.00170898" width="3.00342" height="360" transform="rotate(90 360 -0.00170898)" fill="#8A8784" fill-opacity="0.4"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <base href="/grebenka-prototype/">
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Картина дня · Яндекс Про</title>
+  <link rel="stylesheet" href="map/maplibre-gl.css">
+  <script>
+    // The local server can be rebuilt in place while the prototype is open.
+    const revision = '?v=' + Date.now();
+    const guideStyles = document.createElement('link');
+    guideStyles.rel = 'stylesheet';
+    guideStyles.href = 'conductor/sheets.css' + revision;
+    document.head.append(guideStyles);
+    const styles = document.createElement('link');
+    styles.rel = 'stylesheet';
+    styles.href = 'screen.css' + revision;
+    document.head.append(styles);
+  </script>
+</head>
+<body>
+  <nav class="scenario-bar" aria-label="Сценарии прототипа">
+    <button data-scenario="1" type="button" aria-label="Сценарий 1. Исходная картина дня" title="Исходная картина дня">1</button>
+    <button data-scenario="2" type="button" aria-label="Сценарий 2. После заказов, 10:00" title="После заказов · 10:00">2</button>
+    <button data-scenario="3" type="button" aria-label="Сценарий 3. Спрос меняется в пути" title="Сначала начните маршрут в сценарии 2" disabled>3</button>
+  </nav>
+  <main class="phone" aria-label="Главный экран Яндекс Про">
+    <div id="map" aria-label="Карта заказов в Москве"></div>
+    <header class="app-header">
+      <div class="device-status-bar" aria-hidden="true">
+        <span class="device-time">9:41</span>
+        <span class="device-levels">
+          <img src="map/cellular.svg" alt=""><img src="map/wifi.svg" alt=""><img src="map/battery.svg" alt="">
+        </span>
+      </div>
+      <div class="app-bar">
+        <div class="driver-status"><h1>Поиск заказов...</h1><p>Онлайн</p></div>
+        <span class="map-tool settings"><img src="map/settings.svg" alt="Настройки заказов"></span>
+      </div>
+    </header>
+    <div class="map-tools">
+      <span class="map-tool"><img src="map/order-search.svg" alt="Поиск по списку заказов"></span>
+      <button id="recenter" type="button" aria-label="Вернуться к своей позиции" hidden><span></span></button>
+      <span class="map-tool"><img src="map/safety.svg" alt="Безопасность"></span>
+    </div>
+    <div id="overview" aria-label="Картина дня"></div>
+    <button id="sheet-handle" type="button" aria-label="Свернуть картину дня" aria-expanded="true" aria-controls="overview"></button>
+    <button id="trip-notice" class="functional-notification" type="button" aria-label="Открыть маршрут по делам" hidden>
+      <span class="functional-notification__lead"><span class="functional-notification__icon-spot"><img class="functional-notification__icon" src="conductor/work.svg" alt=""></span></span>
+      <span class="functional-notification__body">
+        <span class="functional-notification__title-row"><span id="trip-notice-title"></span><span id="trip-notice-timer"></span></span>
+        <span class="functional-notification__track" aria-hidden="true">
+          <span class="functional-notification__track-segments">
+            <img class="functional-notification__track-segment" src="conductor/track-1.svg" alt="">
+            <img class="functional-notification__track-segment" src="conductor/track-2.svg" alt="">
+            <img class="functional-notification__track-segment" src="conductor/track-3.svg" alt="">
+            <img class="functional-notification__track-segment" src="conductor/track-4.svg" alt="">
+            <img class="functional-notification__track-segment" src="conductor/track-5.svg" alt="">
+            <img class="functional-notification__track-segment functional-notification__track-segment--fill" src="conductor/track-reposition-end.svg" alt="">
+          </span>
+          <img class="functional-notification__track-pointer" src="conductor/pointer-work.svg" alt=""><img class="functional-notification__track-end" src="conductor/point-end.svg" alt="">
+        </span>
+      </span>
+      <span class="functional-notification__trail"><img class="functional-notification__trail-icon" src="conductor/chevron.svg" alt=""></span>
+    </button>
+    <div id="trip-summary" hidden>
+      <section id="guide-sheet" aria-labelledby="guide-title" hidden>
+        <header class="guide-header">
+          <button class="guide-round" type="button" data-guide-back aria-label="Назад"><img src="conductor/back.svg" alt=""></button>
+          <div><h2 id="guide-title">Проводник</h2><p id="guide-address"></p></div>
+          <button class="guide-round" id="guide-save" type="button" aria-label="Сохранить место" aria-pressed="false"><img src="conductor/bookmark-add-outline.svg" alt=""></button>
+        </header>
+        <div class="guide-conditions" role="group" aria-label="Условия Проводника">
+          <span class="control-tag">Комиссия +9%</span>
+          <span class="control-tag">Точка Б</span>
+          <span class="guide-break" aria-hidden="true"></span>
+          <span class="control-tag">Бонусы недоступны</span>
+        </div>
+        <footer class="button-footer">
+          <div class="button-footer__layout">
+            <button type="button" id="guide-start" class="button button--main button--l button--squircle">Поехали</button>
+          </div>
+          <div class="arrival-route-screen__home-indicator" aria-hidden="true"></div>
+        </footer>
+      </section>
+      <section class="arrival-route-screen__sheet" id="active-trip-sheet" aria-label="По делам" hidden>
+        <div class="arrival-route-screen__pullbar" aria-hidden="true"></div>
+        <header class="arrival-route-screen__appbar">
+          <span class="arrival-route-screen__active-spacer" aria-hidden="true"></span>
+          <div class="arrival-route-screen__title">
+            <span>По делам</span>
+            <strong id="active-trip-timer"></strong>
+          </div>
+          <button class="arrival-route-screen__close" type="button" aria-label="Закрыть" id="active-trip-close">
+            <img src="conductor/close.svg" alt="">
+          </button>
+        </header>
+        <div class="arrival-route-screen__row">
+          <span class="arrival-route-screen__row-icon"><img src="conductor/destination.svg" alt=""></span>
+          <span class="arrival-route-screen__row-title" id="active-trip-destination"></span>
+          <span class="arrival-route-screen__row-value" id="active-trip-distance"></span>
+        </div>
+        <footer class="arrival-route-screen__footer">
+          <button class="arrival-route-screen__start" type="button" id="active-trip-finish"><strong>Завершить</strong></button>
+          <div class="arrival-route-screen__home-indicator" aria-hidden="true"></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+  <script src="map/maplibre-gl.js"></script>
+  <script>
+    for (const path of ['sheet.js', 'district-trips.js', 'map.js', 'forecast-areas.js', 'wait-areas.js', 'surge-field.js', 'trip-map.js', 'conductor.js', 'planner-map.js', 'flutter_bootstrap.js']) {
+      const script = document.createElement('script');
+      script.async = false;
+      script.src = path + revision;
+      document.body.append(script);
+    }
+  </script>
+</body>
+</html>
