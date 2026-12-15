@@ -23,14 +23,31 @@ const camera = {
 let homeFraming = camera;
 let cityPeriod = {districts: [], strength: 0};
 
+// Keep the tiles compressed on disk even on static servers without gzip headers.
+// MapLibre requests only visible tiles and cancels abandoned requests during a pan.
+maplibregl.addProtocol('moscow', async ({url}, {signal}) => {
+  const tile = url.slice('moscow://tiles/'.length);
+  const response = await fetch(`map/moscow/${tile}.pbf.gz`, {signal});
+  if (!response.ok) throw new Error(`Карта Москвы: ${tile} (HTTP ${response.status})`);
+  const bytes = await response.arrayBuffer();
+  // Some servers already return the decoded protobuf.
+  if (new Uint8Array(bytes)[0] !== 0x1f) return {data: bytes};
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return {data: await new Response(stream).arrayBuffer()};
+});
+
 const map = new maplibregl.Map({
   container: 'map',
   ...camera,
   center: driverOrigin(),
+  // Leave a margin of map data beyond these limits for rotated and tilted views.
+  maxBounds: [[36.805, 55.196], [37.988, 56.026]],
+  minZoom: 8,
   maxZoom: 19,
+  maxPitch: 30,
   attributionControl: false,
   locale: {'Map.Title': 'Карта', 'Marker.Title': 'Позиция водителя', 'AttributionControl.ToggleAttribution': 'Об источнике карты'},
-  style: 'map/streets-style.json',
+  style: 'map/streets-style.json?v=moscow-20261214',
 });
 map.addControl(new maplibregl.AttributionControl({compact: true}), 'top-left');
 
@@ -58,6 +75,9 @@ function frameHomeMap() {
     homeFraming = {center: driverOrigin(), zoom: 11.6, bearing: 0};
   }
   map.jumpTo({...homeFraming, pitch: 0});
+  // On short displays maxBounds can shift the fitted camera slightly.
+  homeFraming = {center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing()};
+  updateControls();
 }
 
 const recenter = document.getElementById('recenter');

@@ -1,0 +1,19 @@
+Москва и окрестности. Локальная карта для прототипа «Гребёнка»
+
+Данные © OpenStreetMap contributors, ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Схема OpenMapTiles, оформление на основе OpenFreeMap.
+https://openmaptiles.org/
+https://openfreemap.org/
+
+Источник данных — выпуск OpenFreeMap 20261214_190122_pt.
+https://btrfs.openfreemap.com/areas/planet/20261214_190122_pt/tiles.pmtiles
+Вырезка из архива содержит векторные фрагменты XYZ в формате MVT, сжатые gzip.
+Сохранены используемые в стиле слои и атрибуты. Слой housenumber для выбора
+адреса оставлен на подробных фрагментах вокруг точек и маршрутов.
+Масштабы данных 8–14. Для 15–19 MapLibre увеличивает фрагменты уровня 14.
+Файлы имеют имена {z}/{x}/{y}.pbf.gz относительно этой папки.
+
+Значки ofm_f384 и шрифты Noto Sans из OpenFreeMap.
+Условия использования в OpenFreeMap-LICENSE.md и OFL.txt.

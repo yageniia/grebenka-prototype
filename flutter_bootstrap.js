@@ -42,6 +42,7 @@ for (const build of _flutter.buildConfig.builds) {
 _flutter.loader.load({
   config: {
     hostElement: document.getElementById('overview'),
+    fontFallbackBaseUrl: new URL('fallback-fonts/', document.baseURI).href,
     canvasKitBaseUrl: new URL('canvaskit/', document.baseURI).href,
   },
 });
